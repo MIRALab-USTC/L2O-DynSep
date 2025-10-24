@@ -1,0 +1,94 @@
+{
+    "experiment": {
+        "seed": null,
+        "exp_prefix": "reinforce_ppo_multi_rounds_neos",
+        "base_log_dir": null,
+        "snapshot_mode": "gap_and_last",
+        "snapshot_gap": 1
+    },
+    "env": {
+        "instance_file_path": "/data/HEM_ICLR23_Dataset/hard/miplib_mixed_neos/train",
+        "scip_time_limit": 300,
+        "single_instance_file": "all",
+        "presolving": true,
+        "separating": true,
+        "conflict": true,
+        "heuristics": true,
+        "max_rounds_root": 3,
+        "max_rounds": 3
+    },
+    "algorithm": {
+        "optimizer_class": "Adam",
+        "actor_net_lr": 1e-4,
+        "critic_net_lr": 1e-4,
+        "reward_scale": 1,
+        "num_epochs": 200,
+        "max_grad_norm": 2.0,
+        "batch_size": 16,
+        "train_decode_type": "stochastic",
+        "reward_type": "solving_time",
+        "critic_beta": 0.9,
+        "train_steps_per_epoch": 4,
+        "lr_decay": true,
+        "lr_decay_step": 5,
+        "lr_decay_rate": 0.96,
+        "normalize": false,
+        "normalize_reward": true,
+        "ppo_epoch": 4,
+        "clip_param": 0.2,
+        "data_augmentation": false,
+        "aug_times": 4
+    },
+    "trainer": {
+        "samples_per_epoch": 16,
+        "n_jobs": 8
+    },
+    "net_share": {
+        "embedding_dim": 64,
+        "hidden_dim": 128,
+        "tanh_exploration": 5,
+        "use_tanh": true
+    },
+    "policy": {
+        "n_glimpses": 1,
+        "beam_size": 1
+    },
+    "value": {
+        "n_process_block_iters": 3
+    },
+    "cutsel_percent_policy": {
+        "use_cutsel_percent_policy": true,
+        "train_freq": 2,
+        "train_highlevel_batch_size": 16,
+        "highlevel_actor_lr": 5e-4
+    },
+    "devices": {
+        "global_device": "cuda:0",
+        "multi_devices": [
+            "1",
+            "2"
+        ]
+    },
+    "test_kwargs": {
+        "test_instance_path": "/data/HEM_ICLR23_Dataset/hard/miplib_mixed_neos/test",
+        "test_model_path": "/datasets/learning_to_cut/data/parallel_reinforce_with_baseline_fix_logprobsall/parallel_reinforce_with_baseline_fix_logprobsall_2022_04_06_23_52_16_0000--s-1840/params.pkl",
+        "n_jobs": 5
+    },
+    "online_test_kwargs": {
+        "test_freq": 2,
+        "test_instance_path": "/data/HEM_ICLR23_Dataset/hard/miplib_mixed_neos/test",
+        "test_n_jobs": 3,
+        "test_env_kwargs": {
+            "scip_time_limit": 300,
+            "single_instance_file": "all",
+            "presolving": true,
+            "separating": true,
+            "conflict": true,
+            "heuristics": true,
+            "max_rounds_root": 3,
+            "max_rounds": 3
+        }
+    },
+    "start_epoch": 0,
+    "remark": ""
+}
